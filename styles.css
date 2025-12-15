@@ -1,0 +1,142 @@
+/* ====== RESET ====== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #e0e5ec;
+  --surface: #e0e5ec;
+  --shadow-light: #ffffff;
+  --shadow-dark: #a3b1c6;
+  --text: #333;
+  --operator: #ff8c42;
+  --equal: #4caf50;
+}
+
+[data-theme="dark"] {
+  --bg: #1b1b1b;
+  --surface: #1b1b1b;
+  --shadow-light: #2c2c2c;
+  --shadow-dark: #0e0e0e;
+  --text: #fff;
+  --operator: #ffb566;
+  --equal: #66e080;
+}
+
+body {
+  background: var(--bg);
+  font-family: Poppins, sans-serif;
+  color: var(--text);
+}
+
+/* ====== Layout ====== */
+.app {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+.calculator {
+  width: 360px;
+  background: var(--surface);
+  padding: 1.5rem;
+  border-radius: 20px;
+  box-shadow: 
+    8px 8px 16px var(--shadow-dark),
+    -8px -8px 16px var(--shadow-light);
+}
+
+/* ====== Header ====== */
+.calc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.theme-toggle {
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow:
+    3px 3px 6px var(--shadow-dark),
+    -3px -3px 6px var(--shadow-light);
+}
+
+/* ====== Display ====== */
+.display {
+  background: var(--surface);
+  padding: 1rem;
+  border-radius: 15px;
+  margin-bottom: 1.2rem;
+  box-shadow:
+    inset 6px 6px 12px var(--shadow-dark),
+    inset -6px -6px 12px var(--shadow-light);
+}
+
+.expression {
+  min-height: 18px;
+  color: #777;
+  text-align: right;
+  font-size: 0.9rem;
+}
+
+.result {
+  text-align: right;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+/* ====== Keys Grid ====== */
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.8rem;
+}
+
+.btn {
+  padding: 1rem;
+  font-size: 1.1rem;
+  border-radius: 15px;
+  cursor: pointer;
+  color: var(--text);
+  background: var(--surface);
+  border: none;
+  box-shadow:
+    4px 4px 8px var(--shadow-dark),
+    -4px -4px 8px var(--shadow-light);
+}
+
+.btn:active {
+  box-shadow:
+    inset 4px 4px 8px var(--shadow-dark),
+    inset -4px -4px 8px var(--shadow-light);
+}
+
+.secondary {
+  color: #0077b6;
+}
+
+.operator {
+  color: var(--operator);
+}
+
+.equal {
+  background: var(--equal);
+  color: #fff;
+  grid-column: span 2;
+  border-radius: 20px;
+}
+
+.zero {
+  grid-column: span 2;
+}
